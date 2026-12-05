@@ -3,9 +3,10 @@ import Image from "next/image"
 import {
   ArrowUpRight,
   Terminal,
-  BookOpen,
-  ShoppingBag,
-  Newspaper,
+  //BookOpen,
+  //ShoppingBag,
+  //Newspaper,
+  Globe
 } from "lucide-react";
 
 import {
@@ -14,9 +15,14 @@ import {
   SiJavascript,
   SiHtml5,
   SiCss,
-  SiBootstrap,
+  //SiBootstrap,
   SiMarkdown,
   SiGithub,
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiFramer,
 } from "react-icons/si";
 
 const projects = [
@@ -65,31 +71,60 @@ const projects = [
       { name: "CSS", icon: SiCss, color: "#1572B6" },
     ],
   },
+  //{
+  //  number: "03",
+  //  title: "E-shopping Website",
+  //  subtitle: "E-commerce Platform",
+  //  description:
+  //    "An online shopping platform where suppliers can publish products along with their descriptions and details. The project includes user authentication and management, providing a foundation for managing product listings.",
+  //  features: [
+  //    "Supplier product listings",
+  //    "Product details and descriptions",
+  //    "User authentication and management",
+  //  ],
+  //  image: "eshopping",
+  //  featured: false,
+  //  github:
+  //    "https://github.com/DungLoveCode/Django_original_shopping_website",
+  //  technologies: [
+  //    { name: "Python", icon: SiPython, color: "#3776AB" },
+  //    { name: "Django", icon: SiDjango, color: "#44B78B" },
+  //    { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+  //    { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },
+  //    { name: "HTML", icon: SiHtml5, color: "#E34F26" },
+  //    { name: "CSS", icon: SiCss, color: "#1572B6" },
+  //  ],
+  //},
+
   {
-    number: "03",
-    title: "E-shopping Website",
-    subtitle: "E-commerce Platform",
-    description:
-      "An online shopping platform where suppliers can publish products along with their descriptions and details. The project includes user authentication and management, providing a foundation for managing product listings.",
-    features: [
-      "Supplier product listings",
-      "Product details and descriptions",
-      "User authentication and management",
-    ],
-    image: "eshopping",
-    featured: false,
-    github:
-      "https://github.com/DungLoveCode/Django_original_shopping_website",
-    technologies: [
-      { name: "Python", icon: SiPython, color: "#3776AB" },
-      { name: "Django", icon: SiDjango, color: "#44B78B" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },
-      { name: "HTML", icon: SiHtml5, color: "#E34F26" },
-      { name: "CSS", icon: SiCss, color: "#1572B6" },
-    ],
-  },
+  number: "03",
+  title: "Nha Khoa Bác Sĩ Thu",
+  subtitle: "Dental Clinic Business Website",
+  description:
+    "A modern and responsive dental clinic website developed for Nha Khoa Bác Sĩ Thu in Con Cuông, Nghệ An. Designed to establish the clinic's digital presence, provide accessible information about dental services and treatment pricing, build patient trust, and simplify consultation and appointment enquiries.",
+  features: [
+    "Dental service catalogue and treatment pricing",
+    "Patient testimonials and clinic information",
+    "Appointment and consultation enquiries",
+    "Responsive and mobile-friendly design",
+    "Search engine optimisation (SEO)",
+    "Interactive UI with smooth animations",
+  ],
+  image: "dental",
+  featured: false,
+  github: "https://github.com/DungLoveCode/nhakhoabacsithu",
+  liveUrl: "https://www.nhakhoabacsithu.io.vn/",
+  technologies: [
+    { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
+    { name: "React", icon: SiReact, color: "#61DAFB" },
+    { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+    { name: "Motion", icon: SiFramer, color: "#FF0055" },
+  ],
+},
 ];
+
+
 
 //function ProjectPreview({
 //  variant,
@@ -382,21 +417,41 @@ export default function Projects() {
                   </div>
 
                   {/* GitHub link */}
-                  <div className="mt-7 border-t border-white/10 pt-5">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300 transition-colors hover:text-lime-400"
-                    >
-                      <SiGithub size={16} />
-                      View source code
-                      <ArrowUpRight
-                        size={14}
-                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </a>
-                  </div>
+                  {(project.github || project.liveUrl) && (
+                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link inline-flex items-center gap-2 font-mono text-xs text-zinc-300 transition-colors hover:text-lime-400"
+                        >
+                          <SiGithub size={16} />
+                          View source code
+                          <ArrowUpRight
+                            size={14}
+                            className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                          />
+                        </a>
+                      )}
+                  
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link inline-flex items-center gap-2 font-mono text-xs text-zinc-300 transition-colors hover:text-lime-400"
+                        >
+                          <Globe size={16} />
+                          Visit live website
+                          <ArrowUpRight
+                            size={14}
+                            className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                          />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </article>
